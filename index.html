@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    width:330px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+.letter{
+    font-size:15px;
+    color:#444;
+    line-height:1.6;
+}
+button{
+    padding:10px 22px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+}
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+#noBtn{
+    background:#ddd;
+    position:relative;
+}
+#msg{
+    margin-top:10px;
+    color:#c2185b;
+    font-weight:600;
+    min-height:24px;
+}
+#yesScreen{
+    display:none;
+}
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 4s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-600px);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <!-- QUESTION SCREEN -->
+    <div id="questionScreen">
+        <div class="letter">
+            <p><b>𝓗𝓮𝔂 𝓚𝓲𝓷𝓷𝓾 ❤️</b></p>
+            <p>
+                Seven years with you, and you still make my heart smile like it’s day one.
+                You’re my comfort on quiet days and my happiness on the loud ones.
+            </p>
+            <p>
+                Loving you has always felt easy, warm, and right.
+                I don’t need big moments—just you, next to me, always.
+            </p>
+            <p><b>So… 💌</b></p>
+        </div>
+
+        <h3>Will you be my Valentine? 💖💞</h3>
+
+        <button id="yesBtn" onclick="yes()">Yes 😘</button>
+        <button id="noBtn" onclick="noClick()">No 🙃</button>
+
+        <p id="msg"></p>
+    </div>
+
+    <!-- YES SCREEN (GIF ALREADY LOADED) -->
+    <div id="yesScreen">
+        <h2>💖 YAY!!! 💖</h2>
+        <p>Best decision ever 😘</p>
+
+        <iframe
+          src="https://tenor.com/embed/15241260292740031735"
+          width="260"
+          height="260"
+          frameborder="0"
+          style="border-radius:15px;">
+        </iframe>
+
+        <h3 style="margin-top:15px;">I love you ❤️</h3>
+    </div>
+
+</div>
+
+<script>
+let noCount = 0;
+const messages = [
+    "Don’t do this to me 💔",
+    "Please no 🥺",
+    "This could be a mistake!",
+    "Think again… 😏"
+];
+
+function noClick(){
+    const btn=document.getElementById("noBtn");
+    const msg=document.getElementById("msg");
+
+    if(noCount === 0){
+        moveNo();
+    }else if(noCount <= messages.length){
+        msg.innerText = messages[noCount - 1];
+        moveNo();
+    }
+    noCount++;
+}
+
+function moveNo(){
+    const btn=document.getElementById("noBtn");
+    btn.style.left=Math.random()*120-60+"px";
+    btn.style.top=Math.random()*120-60+"px";
+}
+
+function yes(){
+    document.getElementById("questionScreen").style.display="none";
+    document.getElementById("yesScreen").style.display="block";
+
+    for(let i=0;i<30;i++){
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerText="💖";
+        h.style.left=Math.random()*window.innerWidth+"px";
+        h.style.top=window.innerHeight+"px";
+        h.style.animationDuration=(2+Math.random()*3)+"s";
+        document.body.appendChild(h);
+    }
+}
+</script>
+
+</body>
+</html>
